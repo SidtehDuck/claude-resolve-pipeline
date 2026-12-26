@@ -1,0 +1,30 @@
+{
+Tools = ordered() {
+WhipShakeFX = GroupOperator {
+Inputs = ordered() {
+MainInput1 = InstanceInput { SourceOp = "Shake", Source = "Input", },
+Input1 = InstanceInput { SourceOp = "ShakeAmount", Source = "Scale", Name = "Shake Strength", Default = 1, },
+Input2 = InstanceInput { SourceOp = "Shake", Source = "YDeviation", Name = "Shake Vertical", Default = 0.2, },
+Input3 = InstanceInput { SourceOp = "Shake", Source = "RotationDeviation", Name = "Shake Rotation", Default = 0.3, },
+Input4 = InstanceInput { SourceOp = "Shake", Source = "Speed", Name = "Shake Speed", Default = 0.5, },
+Input5 = InstanceInput { SourceOp = "Shake", Source = "Randomness", Name = "Shake Randomness", Default = 0.5, },
+Input6 = InstanceInput { SourceOp = "GlowAmount", Source = "Scale", Name = "Glow", Default = 0.5, },
+Input7 = InstanceInput { SourceOp = "GlowPop", Source = "Blend", Name = "Glow Blend", Default = 0.07, },
+},
+Outputs = { MainOutput1 = InstanceOutput { SourceOp = "GlowPop", Source = "Output", }, },
+ViewInfo = GroupInfo { Pos = { 0, 0 } },
+Tools = ordered() {
+
+ShakeAmount = LUTLookup { Inputs = { Source = Input { Value = FuID { "Duration" }, }, Curve = Input { Value = FuID { "Custom" }, }, Scale = Input { Value = 1, }, Lookup = Input { SourceOp = "ShakeAmountLookup", Source = "Value", }, }, },
+ShakeAmountLookup = LUTBezier { KeyColorSplines = { [0] = { [0.000000] = { 0.000000, RH = { 0.482759, 0.000000 } }, [0.517241] = { 1.000000, LH = { 0.448276, 1.000000 }, RH = { 0.586207, 1.000000 } }, [1.000000] = { 0.000000, LH = { 0.551724, 0.000000 } } } }, SplineColor = { Red = 255, Green = 255, Blue = 255 }, },
+GlowAmount = LUTLookup { Inputs = { Source = Input { Value = FuID { "Duration" }, }, Curve = Input { Value = FuID { "Custom" }, }, Scale = Input { Value = 0.5, }, Lookup = Input { SourceOp = "GlowAmountLookup", Source = "Value", }, }, },
+GlowAmountLookup = LUTBezier { KeyColorSplines = { [0] = { [0.000000] = { 0.000000, RH = { 0.149425, 0.000000 } }, [0.448276] = { 0.000000, LH = { 0.298851, 0.000000 }, RH = { 0.471264, 0.333333 } }, [0.517241] = { 1.000000, LH = { 0.494253, 0.666667 }, RH = { 0.540230, 0.666667 } }, [0.586207] = { 0.000000, LH = { 0.563218, 0.333333 }, RH = { 0.724138, 0.000000 } }, [1.000000] = { 0.000000, LH = { 0.862069, 0.000000 } } } }, SplineColor = { Red = 255, Green = 255, Blue = 255 }, },
+Shake = CameraShake { NameSet = true, Inputs = { XDeviation = Input { Value = 0, }, YDeviation = Input { Value = 0.2, }, RotationDeviation = Input { Value = 0.3, }, Randomness = Input { Value = 0.5, }, Speed = Input { Value = 0.5, }, Edges = Input { Value = 3, },
+  OverallStrength = Input { SourceOp = "ShakeAmount", Source = "Value", },  }, ViewInfo = OperatorInfo { Pos = { 220, 0 } }, },
+GlowPop = Glow { NameSet = true, Inputs = { Filter = Input { Value = FuID { "Fast Gaussian" }, }, XGlowSize = Input { Value = 10, }, Blend = Input { Value = 0.07, },
+  Glow = Input { SourceOp = "GlowAmount", Source = "Value", }, Input = Input { SourceOp = "Shake", Source = "Output", }, }, ViewInfo = OperatorInfo { Pos = { 330, 0 } }, },
+},
+},
+},
+ActiveTool = "WhipShakeFX"
+}
